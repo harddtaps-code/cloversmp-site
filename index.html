@@ -10,12 +10,12 @@
 <meta property="og:image" content="https://site.cloversmp.com/icone.png">
 <meta name="theme-color" content="#2b0808">
 <link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Jersey+15&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="Minecraft.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="Minercraftory.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
+<canvas id="cena" aria-hidden="true"></canvas>
 <header class="topo">
   <a class="marca" href="#conexao"><img src="icone.png" alt="" width="44" height="44"><span>CloverSMP</span></a>
   <nav aria-label="Abas do site">
@@ -27,7 +27,10 @@
 
 <main>
 <section id="aba-conexao">
-  <h1>Entre no CloverSMP</h1>
+  <div class="capa">
+    <h1 class="logo">CloverSMP</h1>
+    <p class="splash">Java e Bedrock!</p>
+  </div>
   <p class="intro">Copie o IP da sua versão do Minecraft e adicione na lista de servidores.</p>
 
   <div class="ips">
@@ -57,11 +60,11 @@
   <h2 class="ajuda-titulo">Problemas para conectar</h2>
   <div class="ajuda">
     <details>
-      <summary>“Host desconhecido” ou “Não foi possível resolver o endereço”</summary>
+      <summary>"Host desconhecido" ou "Não foi possível resolver o endereço"</summary>
       <p>Seu computador não encontrou o endereço. Confira se o IP está sem espaços no começo e no fim. Se estiver certo, use o IP alternativo acima ou troque o DNS da sua internet para <code>1.1.1.1</code>.</p>
     </details>
     <details>
-      <summary>“Connection timed out” ou fica carregando sem entrar</summary>
+      <summary>"Connection timed out" ou fica carregando sem entrar</summary>
       <ol>
         <li>Clique em Atualizar na lista de servidores e tente de novo.</li>
         <li>Desligue e ligue o roteador, ou teste com a internet do celular.</li>
@@ -70,11 +73,11 @@
       </ol>
     </details>
     <details>
-      <summary>“Connection refused”</summary>
+      <summary>"Connection refused"</summary>
       <p>O servidor pode estar reiniciando. Ele reinicia todo dia às 12:00, horário de Brasília. Espere uns minutos e tente de novo.</p>
     </details>
     <details>
-      <summary>“Versão incompatível” ou “Outdated client”</summary>
+      <summary>"Versão incompatível" ou "Outdated client"</summary>
       <p>Abra o launcher e use a versão mais recente do Minecraft que você tiver. No celular ou console, atualize o jogo pela loja.</p>
     </details>
     <details>
@@ -91,16 +94,25 @@
 
 <section id="aba-rankings" hidden>
   <h1>Rankings</h1>
-  <p class="intro" id="quando" role="status">Carregando os rankings…</p>
+  <div class="barra">
+    <p class="intro" id="quando" role="status">Carregando os rankings…</p>
+    <form class="busca" id="busca" role="search" autocomplete="off">
+      <label for="nick">Procurar jogador</label>
+      <input id="nick" type="search" placeholder="Digite o nick" maxlength="24" spellcheck="false" autocapitalize="off">
+      <div class="achados" id="achados" hidden></div>
+    </form>
+  </div>
   <div class="categorias" id="categorias" role="group" aria-label="Escolha o ranking"></div>
-  <div id="lista"></div>
+  <div class="tabela" id="lista"></div>
 </section>
 </main>
 
 <footer>
   <p>CloverSMP não tem ligação com a Mojang nem com a Microsoft.</p>
+  <p>Fontes: <a href="https://github.com/IdreesInc/Minecraft-Font" target="_blank" rel="noopener">Minecraft</a>, de Idrees Hassan (OFL), e <a href="https://www.dafont.com/minercraftory.font" target="_blank" rel="noopener">Minercraftory</a>, de Jayvee Enaguas (CC BY-SA 3.0). Skins: <a href="https://nmsr.nickac.dev" target="_blank" rel="noopener">NMSR</a>.</p>
 </footer>
+<dialog id="perfil" aria-labelledby="perfil-nick"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
