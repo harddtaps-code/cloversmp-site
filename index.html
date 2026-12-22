@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloverSMP</title>
+<meta name="description" content="IP do CloverSMP, ajuda para conectar e os rankings do servidor.">
+<meta property="og:title" content="CloverSMP">
+<meta property="og:description" content="IP do servidor, ajuda para conectar e rankings atualizados.">
+<meta property="og:image" content="https://site.cloversmp.com/icone.png">
+<meta name="theme-color" content="#2b0808">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Jersey+15&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#conexao"><img src="icone.png" alt="" width="44" height="44"><span>CloverSMP</span></a>
+  <nav aria-label="Abas do site">
+    <a href="#conexao" data-aba="conexao">Conexão</a>
+    <a href="https://discord.cloversmp.com" target="_blank" rel="noopener">Discord</a>
+    <a href="#rankings" data-aba="rankings">Rankings</a>
+  </nav>
+</header>
+
+<main>
+<section id="aba-conexao">
+  <h1>Entre no CloverSMP</h1>
+  <p class="intro">Copie o IP da sua versão do Minecraft e adicione na lista de servidores.</p>
+
+  <div class="ips">
+    <article class="ip">
+      <h2>Java</h2>
+      <p class="rotulo">IP</p>
+      <button class="copiar" data-copiar="cloversmp.com"><span>cloversmp.com</span><b>Copiar</b></button>
+      <p class="nota">No Java não precisa colocar porta.</p>
+    </article>
+    <article class="ip">
+      <h2>Bedrock</h2>
+      <p class="rotulo">IP</p>
+      <button class="copiar" data-copiar="cloversmp.com"><span>cloversmp.com</span><b>Copiar</b></button>
+      <p class="rotulo">Porta</p>
+      <button class="copiar" data-copiar="25553"><span>25553</span><b>Copiar</b></button>
+    </article>
+  </div>
+
+  <article class="alternativo">
+    <div>
+      <h2>O IP normal não entra?</h2>
+      <p>No Java, use este IP alternativo. Ele leva ao mesmo servidor, com a sua conta e os seus itens.</p>
+    </div>
+    <button class="copiar" data-copiar="sp-21.magnohost.com.br:25566"><span>sp-21.magnohost.com.br:25566</span><b>Copiar</b></button>
+  </article>
+
+  <h2 class="ajuda-titulo">Problemas para conectar</h2>
+  <div class="ajuda">
+    <details>
+      <summary>“Host desconhecido” ou “Não foi possível resolver o endereço”</summary>
+      <p>Seu computador não encontrou o endereço. Confira se o IP está sem espaços no começo e no fim. Se estiver certo, use o IP alternativo acima ou troque o DNS da sua internet para <code>1.1.1.1</code>.</p>
+    </details>
+    <details>
+      <summary>“Connection timed out” ou fica carregando sem entrar</summary>
+      <ol>
+        <li>Clique em Atualizar na lista de servidores e tente de novo.</li>
+        <li>Desligue e ligue o roteador, ou teste com a internet do celular.</li>
+        <li>Se usa VPN, desligue. Se não usa e a rota está ruim, uma VPN pode ajudar.</li>
+        <li>Tente pelo IP alternativo.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>“Connection refused”</summary>
+      <p>O servidor pode estar reiniciando. Ele reinicia todo dia às 12:00, horário de Brasília. Espere uns minutos e tente de novo.</p>
+    </details>
+    <details>
+      <summary>“Versão incompatível” ou “Outdated client”</summary>
+      <p>Abra o launcher e use a versão mais recente do Minecraft que você tiver. No celular ou console, atualize o jogo pela loja.</p>
+    </details>
+    <details>
+      <summary>Não aparece no Bedrock</summary>
+      <p>Confira se a porta é <code>25553</code>. O jogo coloca 19132 sozinho, então apague e digite de novo.</p>
+    </details>
+    <details>
+      <summary>Entra e cai logo depois</summary>
+      <p>Tente entrar sem mods. Se funcionar, volte os mods aos poucos até achar o que causa a queda. Se o problema for na hora do pacote de texturas, apague o servidor da lista e adicione de novo.</p>
+    </details>
+  </div>
+  <p class="nota">Nada resolveu? Abra um ticket no <a href="https://discord.cloversmp.com" target="_blank" rel="noopener">nosso Discord</a> com um print do erro.</p>
+</section>
+
+<section id="aba-rankings" hidden>
+  <h1>Rankings</h1>
+  <p class="intro" id="quando" role="status">Carregando os rankings…</p>
+  <div class="categorias" id="categorias" role="group" aria-label="Escolha o ranking"></div>
+  <div id="lista"></div>
+</section>
+</main>
+
+<footer>
+  <p>CloverSMP não tem ligação com a Mojang nem com a Microsoft.</p>
+</footer>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
