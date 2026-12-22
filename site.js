@@ -129,18 +129,17 @@ async function buscar() {
 function rota() {
   let [aba, x] = location.hash.slice(1).split('/');
   try { x = decodeURIComponent(x || ''); } catch { x = ''; }
-  return { rank: aba === 'rankings' || aba === 'jogador', cat: aba === 'rankings' ? x : '', perfil: aba === 'jogador' ? x : '' };
+  return { aba: ['anuncios', 'conta'].includes(aba) ? aba : aba === 'rankings' || aba === 'jogador' ? 'rankings' : 'conexao', rank: aba === 'rankings' || aba === 'jogador', cat: aba === 'rankings' ? x : '', perfil: aba === 'jogador' ? x : '' };
 }
 function navegar() {
-  const { rank, cat, perfil } = rota();
+  const { aba, rank, cat, perfil } = rota();
   if (CATEGORIAS.some(c => c[0] === cat)) atual = cat;
-  $('#aba-conexao').hidden = rank;
-  $('#aba-rankings').hidden = !rank;
+  for (const a of ['conexao', 'anuncios', 'rankings', 'conta']) $('#aba-' + a).hidden = a !== aba;
   document.querySelectorAll('[data-aba]').forEach(a => {
-    if ((a.dataset.aba === 'rankings') === rank) a.setAttribute('aria-current', 'page');
+    if (a.dataset.aba === aba) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  document.title = perfil ? `${perfil} | CloverSMP` : rank ? 'Rankings | CloverSMP' : 'CloverSMP';
+  document.title = perfil ? `${perfil} | CloverSMP` : { rankings: 'Rankings | CloverSMP', anuncios: 'Anúncios | CloverSMP', conta: 'Sua conta | CloverSMP' }[aba] || 'CloverSMP';
   if (perfil) abrirPerfil(perfil);
   else if ($('#perfil').open) $('#perfil').close();
   if (rank) {
