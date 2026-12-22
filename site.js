@@ -190,7 +190,7 @@ function desenhar() {
   linhas.forEach((x, i) => {
     const li = el('li', i < 3 ? 'top' + (i + 1) : '');
     const j = !clans && !x.escondido ? porNick.get(x.nome.toLowerCase()) : null;
-    const l = el(j ? 'button' : 'div', 'linha');
+    const l = el(j ? 'button' : 'div', 'linha' + (clans ? ' clan' : ''));
     if (j) { l.type = 'button'; l.dataset.nick = x.nome; }
     const q = el('span', 'quem', x.nome);
     const outros = el('span', 'outros');
@@ -242,7 +242,9 @@ function abrirPerfil(nick) {
     };
     todos.campos.forEach((c, k) => {
       const [, , titulo, formato] = CATEGORIAS.find(z => z[0] === c);
-      caixa(c, titulo, formato(j.v[k]), j.p[k], todos.totais[c]);
+      // O LiteEco só informa os mais ricos: fora dessa lista o saldo é desconhecido, não zero.
+      if (c === 'dinheiro' && !j.p[k]) caixa(c, titulo, `Fora do top ${todos.totais[c]}`);
+      else caixa(c, titulo, formato(j.v[k]), j.p[k], todos.totais[c]);
     });
     caixa('kills', 'KDR', kdr.format(v('kills') / Math.max(1, v('mortes'))));
     d.append(dl);
