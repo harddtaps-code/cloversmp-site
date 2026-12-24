@@ -149,12 +149,31 @@ button.linha:hover{background:#4a2220}
 .fotos{display:grid;gap:10px;margin-top:16px}.fotos.varias{grid-template-columns:1fr 1fr}
 .fotos img{display:block;width:100%;max-height:520px;object-fit:contain;background:#000;border:2px solid var(--sombra);image-rendering:auto}
 .fotos.varias img{aspect-ratio:16/9;object-fit:cover}
-#editor label{display:block;margin:18px 0 6px}
-#editor input:not([type=file]),#editor textarea{width:100%;padding:12px 14px;background:#000;color:var(--texto);border:2px solid #a08a87;border-radius:0;font:400 16px/1.5 "MC",monospace;resize:vertical}
-#editor input[type=file]{max-width:100%;font:400 16px/1.4 "MC",monospace;color:var(--suave)}
-#editor .nota{margin-top:6px}
+.formulario label{display:block;margin:18px 0 6px}
+.formulario input:not([type=file]),.formulario textarea{width:100%;padding:12px 14px;background:#000;color:var(--texto);border:2px solid #a08a87;border-radius:0;font:400 16px/1.5 "MC",monospace;resize:vertical}
+.formulario input[type=file]{max-width:100%;font:400 16px/1.4 "MC",monospace;color:var(--suave)}
+.formulario .nota{margin-top:6px}
 .minis{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.mini{position:relative}.mini img{display:block;height:96px;max-width:180px;object-fit:cover;border:2px solid var(--sombra);image-rendering:auto}
 .mini .fechar{right:4px;top:4px;width:32px;min-height:32px}
+
+/* ---------------------------------------------------------------- denúncias */
+.formulario input::placeholder{color:#a48b87}
+.denuncia h2 a{color:inherit;text-decoration-color:var(--trevo-luz)}
+.rosto{display:block;width:56px;height:56px;border:2px solid var(--sombra);flex:none}
+.linhas-livres{white-space:pre-line}
+.clipe{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+.clipe iframe{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--sombra)}
+.julgar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.julgar .botao{justify-content:space-between;min-height:56px;font-size:20px}
+.julgar b{font-weight:400}
+.julgar .cheat{background:#8a1016;box-shadow:inset 2px 2px #d9575d,inset -2px -4px #4d0509}
+.julgar .legit{background:#246b2c;box-shadow:inset 2px 2px #62b56b,inset -2px -4px #123c17}
+.julgar .botao[aria-pressed=true]{outline:3px solid #fff;outline-offset:0}
+.julgar .botao:focus-visible{outline:3px solid var(--splash);outline-offset:2px}
+.placar .nota{margin-top:8px}
+.medidor{height:14px;margin-top:12px;background:#2f8a39;border:2px solid var(--sombra)}
+.medidor span{display:block;height:100%;background:#d8141d}
+.medidor.zero{background:var(--vao)}
 
 footer{color:var(--suave);text-align:center;padding:24px 20px;background:rgba(14,4,4,.75)}
 footer p{margin:0 auto 6px;max-width:760px}

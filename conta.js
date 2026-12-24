@@ -88,7 +88,7 @@ function desenharConta(aviso) {
     s.type = 'button';
     s.onclick = async () => {
       s.disabled = true;
-      try { await pedir('/sair', { method: 'POST' }); eu = { logado: false }; lembrar(false); desenharConta(); mostrarEditor(); desenharAnuncios(); }
+      try { await pedir('/sair', { method: 'POST' }); eu = { logado: false }; lembrar(false); desenharConta(); mostrarEditor(); desenharAnuncios(); dispatchEvent(new Event('conta')); }
       catch (e) { desenharConta(e.message); }
     };
     b.append(s);
@@ -100,7 +100,7 @@ function desenharConta(aviso) {
 let verificando = null;
 function verificar(aviso) {
   verificando ||= pedir('/eu').then(r => { eu = r; lembrar(r.logado); return aviso; }, e => { eu = { logado: false }; return aviso || (lembrado() ? e.message : ''); })
-    .then(a => { verificando = null; desenharConta(a); mostrarEditor(); if (eu.admin) carregarAnuncios(); });
+    .then(a => { verificando = null; desenharConta(a); mostrarEditor(); if (eu.admin) carregarAnuncios(); dispatchEvent(new Event('conta')); });
 }
 
 /* ------------------------------------------------------------------ lista */
@@ -242,5 +242,5 @@ function abaConta() {
 }
 desenharConta();
 addEventListener('hashchange', abaConta);
-if (lembrado() && !['conta', 'anuncios'].includes(location.hash.slice(1).split('/')[0])) verificar();
+if (lembrado() && !['conta', 'anuncios', 'denuncias'].includes(location.hash.slice(1).split('/')[0])) verificar();
 abaConta();

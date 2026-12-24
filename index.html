@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://mc-heads.net https://nmsr.nickac.dev https://conta.cloversmp.com https://cdn.discordapp.com; connect-src 'self' https://api.cloversmp.com https://conta.cloversmp.com https://mc-heads.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://mc-heads.net https://nmsr.nickac.dev https://conta.cloversmp.com https://cdn.discordapp.com; connect-src 'self' https://api.cloversmp.com https://conta.cloversmp.com https://mc-heads.net; frame-src https://www.youtube-nocookie.com https://streamable.com https://clips.twitch.tv; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CloverSMP</title>
@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="Minecraft.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="Minercraftory.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <canvas id="cena" aria-hidden="true"></canvas>
@@ -25,6 +25,7 @@
     <a href="#anuncios" data-aba="anuncios">Anúncios</a>
     <a href="https://discord.cloversmp.com" target="_blank" rel="noopener">Discord</a>
     <a href="#rankings" data-aba="rankings">Rankings</a>
+    <a href="#denuncias" data-aba="denuncias">Denúncias</a>
     <a href="https://loja.cloversmp.com" target="_blank" rel="noopener">Loja</a>
     <a href="https://forms.gle/ahFpWMHb5rVF5sEF6" target="_blank" rel="noopener">Formulário</a>
     <a href="#conta" data-aba="conta" id="nav-conta">Entrar</a>
@@ -101,7 +102,7 @@
 <section id="aba-anuncios" hidden>
   <h1>Anúncios</h1>
   <p class="intro">Atualizações, notícias e avisos do servidor.</p>
-  <form class="cartao" id="editor" hidden>
+  <form class="cartao formulario" id="editor" hidden>
     <h2 id="editor-titulo">Novo anúncio</h2>
     <label for="a-titulo">Título</label>
     <input id="a-titulo" name="titulo" maxlength="100" required>
@@ -118,6 +119,37 @@
     </div>
   </form>
   <div id="anuncios"><p class="cartao">Carregando os anúncios…</p></div>
+</section>
+
+<section id="aba-denuncias" hidden>
+  <h1>Denúncias</h1>
+  <p class="intro">Viu alguém xitado? Denuncie com provas e vote nas denúncias dos outros. Tudo aqui é público, mas ninguém vê quem denunciou nem quem votou.</p>
+  <div class="acoes">
+    <button class="botao discord" id="d-entrar" type="button">Entrar com o Discord para denunciar e votar</button>
+    <button class="botao" id="d-abrir" type="button" hidden>Fazer uma denúncia</button>
+  </div>
+  <form class="cartao formulario" id="denuncia" autocomplete="off" hidden>
+    <h2>Nova denúncia</h2>
+    <label for="d-nick">Nick do jogador</label>
+    <input id="d-nick" name="nick" list="d-nicks" minlength="3" maxlength="17" required spellcheck="false" autocapitalize="off">
+    <datalist id="d-nicks"></datalist>
+    <label for="d-texto">O que aconteceu?</label>
+    <textarea id="d-texto" name="texto" minlength="10" maxlength="1000" rows="5" required></textarea>
+    <label for="d-clipe">Link do clipe</label>
+    <input id="d-clipe" name="clipe" maxlength="300" inputmode="url" placeholder="YouTube, Medal, Streamable ou Twitch" spellcheck="false" autocapitalize="off" aria-describedby="d-dica">
+    <p class="nota" id="d-dica">O clipe mostra o nome do canal que postou. Para continuar anônimo, não use o seu canal.</p>
+    <label for="d-arquivos">Prints (até 3)</label>
+    <input id="d-arquivos" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+    <div class="minis" id="d-fotos"></div>
+    <p class="erro" id="d-erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="botao" id="d-enviar">Publicar denúncia</button>
+      <button class="botao cinza" id="d-cancelar" type="button">Cancelar</button>
+    </div>
+  </form>
+  <p class="nota">Os votos são a opinião dos jogadores. Quem decide se alguém será punido é a staff.</p>
+  <div id="denuncias"><p class="cartao">Carregando as denúncias…</p></div>
+  <div class="acoes"><button class="botao cinza" id="d-mais" type="button" hidden>Ver mais denúncias</button></div>
 </section>
 
 <section id="aba-conta" hidden>
@@ -146,7 +178,8 @@
 </footer>
 <dialog id="perfil" aria-labelledby="perfil-nick"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
-<script src="site.js?v=5"></script>
-<script src="conta.js?v=5"></script>
+<script src="site.js?v=6"></script>
+<script src="conta.js?v=6"></script>
+<script src="denuncias.js?v=6"></script>
 </body>
 </html>
